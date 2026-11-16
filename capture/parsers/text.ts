@@ -36,15 +36,19 @@ export function extractText(el: Element, opts: ExtractOptions = {}): Extracted {
     }
   }
   for (const img of Array.from(root.querySelectorAll("img"))) {
-    // Avatars and icons are decorative; content images get a placeholder.
+    if (!root.contains(img)) continue; // removed along with an earlier image's button
+    // Avatars, icons and source favicons are decorative; content images get a placeholder.
     const alt = img.getAttribute("alt") ?? "";
-    if (img.closest("button") || /avatar|icon|logo/i.test(alt + " " + (img.getAttribute("class") ?? ""))) {
+    const src = img.getAttribute("src") ?? "";
+    if (/avatar|icon|logo/i.test(alt + " " + (img.getAttribute("class") ?? "")) || /favicon/i.test(src)) {
       img.remove();
       continue;
     }
     const block = doc.createElement("div");
     block.textContent = "[Image]";
-    img.replaceWith(block);
+    // Content images are often wrapped in a button (e.g. ChatGPT image carousels);
+    // replace the button, since buttons are dropped below.
+    (img.closest("button") ?? img).replaceWith(block);
     placeholders.push("image");
   }
   for (const node of Array.from(root.querySelectorAll(DROP))) node.remove();
@@ -64,9 +68,12 @@ export function extractText(el: Element, opts: ExtractOptions = {}): Extracted {
   return { text, placeholders: Array.from(new Set(placeholders)) };
 }
 
-// Elements whose whitespace the page preserves (Tailwind `whitespace-pre*` classes,
-// or an inline white-space style). User messages are usually rendered this way.
+// Elements whose whitespace the page preserves. User messages are usually rendered
+// this way. The live capture tags elements with their computed style
+// (`data-aio-ws`, see capture/headless.ts); fixtures fall back to Tailwind
+// `whitespace-pre*` classes or an inline white-space style.
 function preservesWhitespace(el: Element): boolean {
+  if (el.hasAttribute("data-aio-ws")) return true;
   const cls = el.getAttribute("class") ?? "";
   if (/(^|\s)whitespace-(pre|pre-wrap|pre-line|break-spaces)(\s|$)/.test(cls)) return true;
   return /white-space\s*:\s*(pre|break-spaces)/i.test(el.getAttribute("style") ?? "");

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { JSDOM } from "jsdom";
+import { JSDOM, VirtualConsole } from "jsdom";
 import { chatgptParser } from "@/capture/parsers/chatgpt";
 import { claudeParser } from "@/capture/parsers/claude";
 
@@ -43,6 +43,28 @@ describe("chatgpt parser", () => {
   });
 });
 
+describe("chatgpt parser, 2026-11 page shape", () => {
+  const r = chatgptParser.parse(fx("chatgpt-v2-synthetic.html"));
+
+  it("reads li[data-message-role] with ids, skipping empty recovery items", () => {
+    expect(r.messages.map((m) => m.role)).toEqual(["user", "assistant"]);
+    expect(r.messages.map((m) => m.source_message_id)).toEqual(["m-u1", "m-a1"]);
+  });
+
+  it("keeps whitespace on elements tagged by the capture", () => {
+    expect(r.messages[0].text).toBe("Should I switch drinks?\n  I drink one a day");
+  });
+
+  it("keeps content images inside buttons as [Image] and drops favicons", () => {
+    expect(r.messages[1].text).toBe("Probably yes.\n\n[Image]\n\nFDA");
+    expect(r.messages[1].placeholders).toEqual(["image"]);
+  });
+
+  it("uses a plain page title", () => {
+    expect(r.title).toBe("Switching Drinks");
+  });
+});
+
 describe("claude parser", () => {
   const r = claudeParser.parse(fx("claude-synthetic.html"));
 
@@ -75,13 +97,20 @@ describe("claude parser", () => {
   });
 });
 
-// Any real fixtures saved by the spike are parsed as a smoke test.
+// Real pages saved by the spike (gitignored: they hold real conversations) are
+// checked when present locally.
 describe("live fixtures (if any)", () => {
   const dir = path.join(__dirname, "fixtures");
   const live = readdirSync(dir).filter((f) => f.includes("-live-"));
-  it.each(live.length ? live : ["(none)"])("%s parses to at least one message", (f) => {
+  const quiet = (name: string) =>
+    new JSDOM(readFileSync(path.join(dir, name), "utf8"), { virtualConsole: new VirtualConsole() }).window.document;
+  it.each(live.length ? live : ["(none)"])("%s parses to alternating turns with no sharer header", (f) => {
     if (f === "(none)") return;
     const p = f.startsWith("chatgpt") ? chatgptParser : claudeParser;
-    expect(p.parse(fx(f)).messages.length).toBeGreaterThan(0);
+    const r = p.parse(quiet(f));
+    expect(r.messages.length).toBeGreaterThan(1);
+    expect(r.messages[0].role).toBe("user");
+    r.messages.forEach((m, i) => expect(m.role).toBe(i % 2 === 0 ? "user" : "assistant"));
+    expect(JSON.stringify(r)).not.toContain("Shared by");
   });
 });

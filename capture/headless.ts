@@ -1,6 +1,6 @@
 // Headless capture. Imported ONLY by the worker and scripts, never by Next.js app code.
 import { chromium, type Browser, type Page } from "playwright";
-import { JSDOM } from "jsdom";
+import { JSDOM, VirtualConsole } from "jsdom";
 import { isExpectedFinalUrl, type LinkProvider } from "@/lib/urls";
 import { parsers } from "./parsers";
 import type { ParseResult } from "./parsers/types";
@@ -90,8 +90,19 @@ export async function captureShareLink(provider: LinkProvider, url: string, opts
     const wallAfter = classifyWall(provider, page.url());
     if (wallAfter) return wallAfter;
 
+    // Class names are often atomic/hashed, so tag elements whose COMPUTED white-space
+    // preserves line breaks; the parser reads the tag instead of guessing from classes.
+    await page.evaluate(`(() => {
+      for (const el of document.querySelectorAll("${parser.messageSelector.replace(/"/g, '\\"')}")) {
+        for (const n of [el, ...el.querySelectorAll("*")]) {
+          const ws = getComputedStyle(n).whiteSpace;
+          if (ws.startsWith("pre") || ws === "break-spaces") n.setAttribute("data-aio-ws", "");
+        }
+      }
+    })()`);
     const html = await page.content();
-    const dom = new JSDOM(html);
+    // Silence jsdom's CSS parse errors on provider stylesheets.
+    const dom = new JSDOM(html, { virtualConsole: new VirtualConsole() });
     const result = parser.parse(dom.window.document);
     dom.window.close();
     if (result.messages.length === 0) return { ok: false, code: "no_messages", detail: "page rendered but no messages were found" };

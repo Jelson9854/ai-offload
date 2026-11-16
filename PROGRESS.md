@@ -60,8 +60,11 @@ The SQLite database (`data.db`) and its tables are created automatically on firs
 
 ## Not verified yet
 
-1. **Capture of a real share link (README open question 1).** The spike reached chatgpt.com and claude.ai headless from this machine, and bad links failed correctly (ChatGPT → `signin`, Claude → `restricted`, both in under 2 s). It has **not** been run against a real conversation, because there was no share link to test with. Next step: `npm run spike -- <real chatgpt link> <real claude public link> --save-fixture`, then check the output and commit the fixtures (after checking them for personal info).
-2. The parser fixtures in `tests/fixtures/*-synthetic.html` are **synthetic**, built from the selectors in README 4.3. Real pages may differ, especially in how ChatGPT marks images and files.
+1. **Real share links: verified on a home machine (2026-11-16), not yet on the lab host.** Headless capture worked for one real ChatGPT link (4 messages, about 6 s) and one real Claude public link (30 messages, about 12 s). Run the spike again on whatever machine will host the app (README open question 1).
+   - **ChatGPT's share page has changed since README 4.3.** Messages are now `<li data-message-role="user|assistant">` with the message id in `id`. `data-message-author-role` is gone, the title has no "ChatGPT - " prefix, and class names are hashed. The parser (`chatgpt-2`) accepts both shapes. Content images sit inside buttons, and source favicons are dropped.
+   - Line breaks: since class names no longer reveal `white-space: pre-wrap`, the capture now tags elements by their computed style before saving the HTML (`data-aio-ws`).
+   - Real pages saved with `--save-fixture` are **gitignored**, because they contain real conversations and the Claude page contains the sharer's name. They're tested locally when present.
+2. File attachments on ChatGPT (`[File]`) haven't been seen on a real page yet; that selector is still a guess.
 3. The headless link path end to end (submit link → worker → annotate) was not run in the browser smoke test, which only covers paste. The worker logic is covered by the same `storeConversation` path the paste test uses.
 
 ## Still to do / open
