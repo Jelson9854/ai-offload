@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- SYNTHETIC fixture built from the selectors recorded in README 4.3 (2026-11-16).
+     Replace/augment with real pages saved via `npm run spike -- <url> --save-fixture`. -->
+<html>
+<head><title>ChatGPT - Fix my loop</title></head>
+<body>
+  <header><button>Log in</button><button>Sign up</button></header>
+  <main>
+    <article>
+      <div data-message-author-role="user" data-message-id="u1">
+        <div class="whitespace-pre-wrap">Why does my loop never stop?
+it prints forever</div>
+      </div>
+    </article>
+    <article>
+      <div data-message-author-role="assistant" data-message-id="a1">
+        <div class="markdown prose">
+          <p>Your loop condition never becomes false. Try this:</p>
+          <pre><div class="code-header"><span>python</span><button>Copy code</button></div><code class="language-python">i = 0
+while i &lt; 10:
+    print(i)
+    i += 1</code></pre>
+          <ul><li>Increment the counter</li><li>Check the condition</li></ul>
+        </div>
+        <button aria-label="Copy">Copy</button>
+      </div>
+    </article>
+    <article>
+      <div data-message-author-role="user" data-message-id="u2">
+        <img src="x.png" alt="Uploaded image">
+        <div class="whitespace-pre-wrap">Here is a screenshot</div>
+      </div>
+    </article>
+    <!-- duplicate render of the same message id must be ignored -->
+    <div style="display:none"><div data-message-author-role="user" data-message-id="u2">dup</div></div>
+    <article>
+      <div data-message-author-role="assistant" data-message-id="a2">
+        <div class="markdown prose"><p>Thanks!&nbsp;That shows the same bug.</p></div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

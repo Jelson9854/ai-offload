@@ -1,0 +1,50 @@
+{
+  "page_id": "ai_helpfulness",
+  "version": "1",
+  "title": "How {tool} helped",
+  "vars": {
+    "task": "this assignment"
+  },
+  "items": [
+    {
+      "id": "help_1",
+      "type": "likert7",
+      "text": "I feel like {tool} helped me in the creation process of this assignment",
+      "required": true
+    },
+    {
+      "id": "help_2",
+      "type": "likert7",
+      "text": "I feel like {tool} helped me with proofreading",
+      "required": true,
+      "showIf": {
+        "courseType": "writing"
+      }
+    },
+    {
+      "id": "help_3",
+      "type": "likert7",
+      "text": "I feel like {tool} made my work better",
+      "required": true
+    },
+    {
+      "id": "help_4",
+      "type": "likert7",
+      "text": "I liked using {tool} as an assistant during this assignment",
+      "required": true
+    },
+    {
+      "id": "help_5",
+      "type": "likert7",
+      "text": "My work would have been better without {tool} assistance",
+      "required": true,
+      "reverse": true
+    },
+    {
+      "id": "attention_check",
+      "type": "instruction",
+      "enabled": false,
+      "text": "Reserved slot for an attention / reverse-coded check (parked, README 7.3)."
+    }
+  ]
+}

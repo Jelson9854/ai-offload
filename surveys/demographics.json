@@ -1,0 +1,52 @@
+{
+  "page_id": "demographics",
+  "version": "1",
+  "title": "About you",
+  "intro": "You only answer these once.",
+  "items": [
+    {
+      "id": "gender",
+      "type": "single",
+      "text": "What is your gender?",
+      "options": ["Woman", "Man", "Non-binary", "Prefer to self-describe", "Prefer not to say"],
+      "otherOption": "Prefer to self-describe",
+      "required": true
+    },
+    {
+      "id": "year",
+      "type": "single",
+      "text": "What year are you in?",
+      "options": ["Freshman", "Sophomore", "Junior", "Senior", "Graduate student"],
+      "required": true
+    },
+    {
+      "id": "race_ethnicity",
+      "type": "multi",
+      "text": "What is your race or ethnicity? Select all that apply.",
+      "options": [
+        "American Indian or Alaska Native",
+        "Asian",
+        "Black or African American",
+        "Hispanic or Latino",
+        "Middle Eastern or North African",
+        "Native Hawaiian or Other Pacific Islander",
+        "White",
+        "Prefer to self-describe",
+        "Prefer not to say"
+      ],
+      "otherOption": "Prefer to self-describe",
+      "exclusiveOptions": ["Prefer not to say"],
+      "required": true
+    },
+    { "id": "major", "type": "text", "text": "What is your major?", "required": true },
+    { "id": "course", "type": "single", "text": "Which course is this for?", "optionsFrom": "courses", "required": true },
+    { "id": "english_first", "type": "single", "text": "Is English your first language?", "options": ["Yes", "No"], "required": true },
+    {
+      "id": "ai_frequency",
+      "type": "single",
+      "text": "How often do you use AI tools for coursework?",
+      "options": ["Never", "Less than monthly", "Monthly", "Weekly", "Several times a week", "Daily"],
+      "required": true
+    }
+  ]
+}

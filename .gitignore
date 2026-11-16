@@ -1,0 +1,13 @@
+node_modules/
+.next/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+.env.local
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+smoke-failure.png
+smoke.db*

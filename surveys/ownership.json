@@ -1,0 +1,29 @@
+{
+  "page_id": "ownership",
+  "version": "1",
+  "title": "Your work",
+  "intro": "PLACEHOLDER: full Van Dyne & Pierce (2004) item set still to be added; these are the team's draft adaptations.",
+  "vars": {
+    "task": "assignment"
+  },
+  "items": [
+    {
+      "id": "own_1",
+      "type": "likert7",
+      "text": "I feel that this is my {task}",
+      "required": true
+    },
+    {
+      "id": "own_2",
+      "type": "likert7",
+      "text": "I feel that this {task} belongs to me",
+      "required": true
+    },
+    {
+      "id": "own_3",
+      "type": "likert7",
+      "text": "I feel a high degree of ownership towards this {task}",
+      "required": true
+    }
+  ]
+}

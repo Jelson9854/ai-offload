@@ -1,0 +1,104 @@
+{
+  "page_id": "tam",
+  "version": "1",
+  "title": "Using AI for coursework",
+  "intro": "How much do you agree with each statement?",
+  "items": [
+    {
+      "id": "pu_1",
+      "type": "likert7",
+      "text": "Using {tool} would enable me to accomplish {task} more quickly",
+      "required": true,
+      "enabled": true,
+      "subscale": "perceived_usefulness"
+    },
+    {
+      "id": "pu_2",
+      "type": "likert7",
+      "text": "Using {tool} increases my performance in {task}",
+      "required": true,
+      "enabled": true,
+      "subscale": "perceived_usefulness"
+    },
+    {
+      "id": "pu_3",
+      "type": "likert7",
+      "text": "Using {tool} increases my productivity in {task}",
+      "required": true,
+      "enabled": true,
+      "subscale": "perceived_usefulness"
+    },
+    {
+      "id": "pu_4",
+      "type": "likert7",
+      "text": "Using {tool} would enhance my effectiveness in {task}",
+      "required": true,
+      "enabled": true,
+      "subscale": "perceived_usefulness"
+    },
+    {
+      "id": "pu_5",
+      "type": "likert7",
+      "text": "{tool} makes {task} easier for me",
+      "required": true,
+      "enabled": true,
+      "subscale": "perceived_usefulness"
+    },
+    {
+      "id": "pu_6",
+      "type": "likert7",
+      "text": "I have found {tool} useful in {task}",
+      "required": true,
+      "enabled": true,
+      "subscale": "perceived_usefulness"
+    },
+    {
+      "id": "peou_1",
+      "type": "likert7",
+      "text": "Learning to use {tool} would be easy for me",
+      "required": true,
+      "enabled": true,
+      "subscale": "perceived_ease_of_use"
+    },
+    {
+      "id": "peou_2",
+      "type": "likert7",
+      "text": "I find it easy to get {tool} to do what I want it to do",
+      "required": true,
+      "enabled": true,
+      "subscale": "perceived_ease_of_use"
+    },
+    {
+      "id": "peou_3",
+      "type": "likert7",
+      "text": "My interactions with {tool} are clear and understandable",
+      "required": true,
+      "enabled": true,
+      "subscale": "perceived_ease_of_use"
+    },
+    {
+      "id": "peou_4",
+      "type": "likert7",
+      "text": "I find {tool} flexible to interact with",
+      "required": true,
+      "enabled": true,
+      "subscale": "perceived_ease_of_use"
+    },
+    {
+      "id": "peou_5",
+      "type": "likert7",
+      "text": "It would be easy for me to become skillful at using {tool}",
+      "required": true,
+      "enabled": true,
+      "subscale": "perceived_ease_of_use"
+    },
+    {
+      "id": "peou_6",
+      "type": "likert7",
+      "text": "I find {tool} easy to use",
+      "required": true,
+      "enabled": true,
+      "subscale": "perceived_ease_of_use"
+    }
+  ]
+}

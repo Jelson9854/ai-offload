@@ -1,0 +1,36 @@
+{
+  "page_id": "motivation",
+  "version": "1",
+  "title": "Your goals for this assignment",
+  "vars": {
+    "task": "this assignment"
+  },
+  "items": [
+    {
+      "id": "achievement_goals_placeholder",
+      "type": "instruction",
+      "text": "PLACEHOLDER: achievement-goal scale (candidate AGQ-R) not chosen yet. Items go here."
+    },
+    {
+      "id": "ev_expectancy",
+      "type": "likert7",
+      "text": "I expected to do well on this assignment",
+      "required": true,
+      "draft": true
+    },
+    {
+      "id": "ev_value",
+      "type": "likert7",
+      "text": "This assignment was useful for what I want to learn",
+      "required": true,
+      "draft": true
+    },
+    {
+      "id": "ev_cost",
+      "type": "likert7",
+      "text": "This assignment required too much time and effort",
+      "required": true,
+      "draft": true
+    }
+  ]
+}

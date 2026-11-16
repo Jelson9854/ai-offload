@@ -1,0 +1,92 @@
+{
+  "page_id": "ai_literacy",
+  "version": "placeholder-1",
+  "title": "AI literacy",
+  "intro": "PLACEHOLDER: the 12 AILS items (Wang et al.) must be inserted verbatim from the paper before real data collection.",
+  "items": [
+    {
+      "id": "ails_01",
+      "type": "likert7",
+      "text": "AILS item 1 (PLACEHOLDER: insert verbatim wording)",
+      "required": true,
+      "placeholder": true
+    },
+    {
+      "id": "ails_02",
+      "type": "likert7",
+      "text": "AILS item 2 (PLACEHOLDER: insert verbatim wording)",
+      "required": true,
+      "placeholder": true
+    },
+    {
+      "id": "ails_03",
+      "type": "likert7",
+      "text": "AILS item 3 (PLACEHOLDER: insert verbatim wording)",
+      "required": true,
+      "placeholder": true
+    },
+    {
+      "id": "ails_04",
+      "type": "likert7",
+      "text": "AILS item 4 (PLACEHOLDER: insert verbatim wording)",
+      "required": true,
+      "placeholder": true
+    },
+    {
+      "id": "ails_05",
+      "type": "likert7",
+      "text": "AILS item 5 (PLACEHOLDER: insert verbatim wording)",
+      "required": true,
+      "placeholder": true
+    },
+    {
+      "id": "ails_06",
+      "type": "likert7",
+      "text": "AILS item 6 (PLACEHOLDER: insert verbatim wording)",
+      "required": true,
+      "placeholder": true
+    },
+    {
+      "id": "ails_07",
+      "type": "likert7",
+      "text": "AILS item 7 (PLACEHOLDER: insert verbatim wording)",
+      "required": true,
+      "placeholder": true
+    },
+    {
+      "id": "ails_08",
+      "type": "likert7",
+      "text": "AILS item 8 (PLACEHOLDER: insert verbatim wording)",
+      "required": true,
+      "placeholder": true
+    },
+    {
+      "id": "ails_09",
+      "type": "likert7",
+      "text": "AILS item 9 (PLACEHOLDER: insert verbatim wording)",
+      "required": true,
+      "placeholder": true
+    },
+    {
+      "id": "ails_10",
+      "type": "likert7",
+      "text": "AILS item 10 (PLACEHOLDER: insert verbatim wording)",
+      "required": true,
+      "placeholder": true
+    },
+    {
+      "id": "ails_11",
+      "type": "likert7",
+      "text": "AILS item 11 (PLACEHOLDER: insert verbatim wording)",
+      "required": true,
+      "placeholder": true
+    },
+    {
+      "id": "ails_12",
+      "type": "likert7",
+      "text": "AILS item 12 (PLACEHOLDER: insert verbatim wording)",
+      "required": true,
+      "placeholder": true
+    }
+  ]
+}

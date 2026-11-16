@@ -1,0 +1,166 @@
+{
+  "page_id": "assignment_context",
+  "version": "1",
+  "title": "About this assignment",
+  "intro": "These questions are about the assignment you used the AI chat for.",
+  "vars": {
+    "task": "this assignment"
+  },
+  "items": [
+    {
+      "id": "which_chat",
+      "type": "instruction",
+      "text": "If you used more than one AI chat on this assignment, submit the one you used most."
+    },
+    {
+      "id": "start_timing",
+      "type": "single",
+      "draft": true,
+      "text": "When did you start this assignment relative to the deadline?",
+      "options": [
+        "More than a week before",
+        "3–7 days before",
+        "1–2 days before",
+        "The day it was due",
+        "After the deadline"
+      ],
+      "required": true
+    },
+    {
+      "id": "finish_date",
+      "type": "date",
+      "text": "When did you finish this assignment?",
+      "required": true
+    },
+    {
+      "id": "hours_total",
+      "type": "number",
+      "text": "About how many hours did you spend on it in total?",
+      "min": 0,
+      "max": 500,
+      "step": 0.5,
+      "required": true
+    },
+    {
+      "id": "session_count",
+      "type": "number",
+      "text": "In how many separate sittings did you work on it?",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "required": true
+    },
+    {
+      "id": "intention",
+      "type": "textarea",
+      "draft": true,
+      "text": "What was your main reason for using AI on this assignment?",
+      "required": true
+    },
+    {
+      "id": "stakes",
+      "type": "single",
+      "draft": true,
+      "text": "How much does this assignment count toward your grade?",
+      "options": [
+        "Not graded",
+        "Small",
+        "Moderate",
+        "Large",
+        "Don't know"
+      ],
+      "required": true
+    },
+    {
+      "id": "ai_timing",
+      "type": "multi",
+      "draft": true,
+      "text": "At what points did you turn to AI? Select all that apply.",
+      "options": [
+        "Before starting",
+        "While planning",
+        "When stuck partway",
+        "While writing or coding",
+        "To check finished work",
+        "Other"
+      ],
+      "otherOption": "Other",
+      "required": true
+    },
+    {
+      "id": "total_chats",
+      "type": "number",
+      "text": "How many separate AI chats did you use for this assignment in total?",
+      "min": 1,
+      "max": 200,
+      "step": 1,
+      "required": true
+    },
+    {
+      "id": "tools_used",
+      "type": "multi",
+      "text": "Which AI tools did you use on this assignment? Select all that apply.",
+      "options": [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Microsoft Copilot (chat)",
+        "GitHub Copilot (in editor)",
+        "Cursor",
+        "Claude Code",
+        "Other"
+      ],
+      "otherOption": "Other",
+      "required": true
+    },
+    {
+      "id": "other_help",
+      "type": "multi",
+      "text": "What other help did you use? Select all that apply.",
+      "options": [
+        "TA or instructor",
+        "Classmates",
+        "Web search",
+        "Textbook or notes",
+        "Tutoring",
+        "None"
+      ],
+      "exclusiveOptions": [
+        "None"
+      ],
+      "required": true
+    },
+    {
+      "id": "difficulty",
+      "type": "likert7",
+      "text": "How difficult was this assignment?",
+      "anchors": {
+        "1": "Very easy",
+        "7": "Very difficult"
+      },
+      "required": true
+    },
+    {
+      "id": "confidence",
+      "type": "likert7",
+      "text": "How confident are you in the work you submitted?",
+      "anchors": {
+        "1": "Not at all confident",
+        "7": "Very confident"
+      },
+      "required": true
+    },
+    {
+      "id": "ai_share",
+      "type": "slider",
+      "text": "How much of the final work came from AI versus from you?",
+      "min": 0,
+      "max": 100,
+      "anchors": {
+        "0": "Entirely me",
+        "100": "Entirely AI"
+      },
+      "required": true
+    }
+  ]
+}

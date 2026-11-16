@@ -1,0 +1,20 @@
+{
+  "consent": {
+    "version": "placeholder-2026-11-16",
+    "title": "Consent to participate (PLACEHOLDER)",
+    "paragraphs": [
+      "PLACEHOLDER TEXT. The final consent language is pending the IRB determination. Do not use this page for real data collection.",
+      "This study looks at how students use AI on homework. You will share one AI conversation you used on an assignment, answer some questions about the assignment, and write short comments on your own messages.",
+      "You can remove anything you don't want to share before you submit. Participation is voluntary."
+    ],
+    "agreeLabel": "I agree to take part"
+  },
+  "courses": [
+    { "id": "programming-demo", "name": "Programming course (placeholder)", "type": "programming" },
+    { "id": "writing-demo", "name": "Writing course (placeholder)", "type": "writing" }
+  ],
+  "participantPages": ["demographics", "ai_literacy", "tam"],
+  "assignmentPages": ["assignment_context", "motivation", "ownership", "ai_helpfulness"],
+  "draftRetentionDays": 7,
+  "templateDefaults": { "tool": "AI", "task": "assignments" }
+}
