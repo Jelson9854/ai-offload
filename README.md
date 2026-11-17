@@ -4,6 +4,35 @@ This README is the build brief for the first draft of the site. It records every
 
 Status of this document: design agreed in discussion on 2026-11-16. Nothing is built yet.
 
+## Running it on a new machine
+
+The code is on GitHub at <https://github.com/Jelson9854/ai-offload>. You need Node.js 22 and git.
+
+**First time on a machine:**
+
+```sh
+git clone https://github.com/Jelson9854/ai-offload.git
+cd ai-offload
+npm install
+npx playwright install chromium
+npm run dev
+```
+
+Then open <http://localhost:3000>.
+
+- **Link capture** needs a second terminal running `npm run worker`. Without it, submitted share links wait forever and never load. Copy-paste works without the worker.
+- **Participant codes.** The database (`data.db`) stays on each machine and isn't uploaded to GitHub, so a new machine starts with an empty one. Go to <http://localhost:3000/admin> (the password in dev is `admin`) and generate codes there.
+- **Settings (optional in dev).** Copy `.env.example` to `.env` to set secrets or the database path. `.env` is never uploaded.
+
+**Each work session:**
+
+- Before starting: `git pull`
+- When done: `git add -A`, then `git commit -m "what changed"`, then `git push`
+
+**If the site breaks with odd errors after switching machines or pulling:** stop `npm run dev`, delete the `.next` folder, and run `npm run dev` again. If `npm install` changed anything, rerun it first.
+
+**Checks:** `npm test` runs the unit tests, and `npm run typecheck` checks types. `PROGRESS.md` has build status and what isn't verified yet.
+
 ---
 
 ## 1. What this is
