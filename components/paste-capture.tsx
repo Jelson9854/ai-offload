@@ -11,7 +11,7 @@ const MAX_CHARS = 2_000_000;
  * The pasted text is kept in a ref, not a controlled textarea, so a 100k+ character
  * paste doesn't re-render on every change (README 15.3).
  */
-export function PasteCapture() {
+export function PasteCapture({ showSteps = true }: { showSteps?: boolean }) {
   const router = useRouter();
   const raw = useRef<string>("");
   const [chars, setChars] = useState(0);
@@ -94,11 +94,18 @@ export function PasteCapture() {
   if (stage === "paste") {
     return (
       <div>
-        <ol>
-          <li>Open the conversation and scroll to the very top so all messages load.</li>
-          <li>Select the whole conversation and copy it.</li>
-          <li>Click the box below and paste (Ctrl+V or ⌘V).</li>
-        </ol>
+        {showSteps && (
+          <ol>
+            <li>Open the conversation and scroll to the very top so all messages load.</li>
+            <li>Select the whole conversation and copy it.</li>
+            <li>Click the box below and paste (Ctrl+V or ⌘V).</li>
+          </ol>
+        )}
+        {!showSteps && (
+          <label className="item-text" style={{ display: "block" }}>
+            Paste your conversation
+          </label>
+        )}
         <textarea
           aria-label="Paste your conversation here"
           placeholder="Paste your conversation here"
@@ -191,7 +198,7 @@ export function PasteCapture() {
                   <div className="content">{l || " "}</div>
                 </div>
                 {selected === i && (
-                  <div className="actions small" style={{ margin: 0, padding: "6px 8px", background: "#fafaf5", gap: 8 }}>
+                  <div className="actions small" style={{ margin: 0, padding: "6px 8px", background: "var(--hover-soft)", gap: 8 }}>
                     {start !== "user" && (
                       <button className="secondary" onClick={() => setBoundary(i, "user")}>
                         My message starts here

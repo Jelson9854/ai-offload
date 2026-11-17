@@ -72,7 +72,7 @@ export default async function AdminPage() {
                   )}
                 </td>
                 <td>{s.messageCount}</td>
-                <td>{s.duplicateFlag ? <strong style={{ color: "#b42318" }}>{s.duplicateFlag}</strong> : ""}</td>
+                <td>{s.duplicateFlag ? <strong style={{ color: "var(--err-ink)" }}>{s.duplicateFlag}</strong> : ""}</td>
                 <td className="small">{fmt(s.startedAt)}</td>
                 <td className="small">{fmt(s.finalizedAt)}</td>
                 <td>

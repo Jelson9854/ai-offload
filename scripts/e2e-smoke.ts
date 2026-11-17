@@ -66,11 +66,18 @@ async function main() {
   await page.waitForURL("**/submit");
   ok(true, "reached submit screen");
 
+  console.log("submit: tool dropdown shows per-tool instructions");
+  await page.selectOption("#tool", "claude");
+  ok((await page.locator(".instructions").innerText()).includes("anyone with the link"), "Claude instructions shown");
+  await page.selectOption("#tool", "chatgpt");
+  ok((await page.locator(".instructions").innerText()).includes("chatgpt.com/share/"), "ChatGPT instructions shown");
+
   console.log("submit: a school Copilot link is rejected instantly");
   await page.fill("#url", "https://copilot.cloud.microsoft/chat/share/abc123");
   await page.getByRole("button", { name: "Submit link" }).click();
-  await page.locator(".banner.err").waitFor();
-  ok((await page.locator(".banner.err").innerText()).includes("copy-paste"), "copilot link -> copy-paste instructions");
+  await page.getByPlaceholder("Paste your conversation here").waitFor();
+  ok((await page.locator("#tool").inputValue()) === "copilot_school", "copilot link -> switched to Copilot copy-paste");
+  ok((await page.locator(".instructions").innerText()).includes("Scroll to the very top"), "copy-paste instructions shown");
 
   console.log("submit: paste a Copilot-format conversation");
   const paste = readFileSync(path.join("tests", "fixtures", "copilot-paste.txt"), "utf8").replace(

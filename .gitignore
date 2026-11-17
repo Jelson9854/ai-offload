@@ -15,3 +15,4 @@ smoke.db*
 # Real share pages saved by `npm run spike -- --save-fixture` contain real
 # conversations and names. Commit one only after scrubbing it.
 tests/fixtures/*-live-*.html
+.next-*/
