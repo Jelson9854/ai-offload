@@ -11,19 +11,19 @@
       "id": "own_1",
       "type": "likert7",
       "text": "I feel that this is my {task}",
-      "required": true
+      "required": false
     },
     {
       "id": "own_2",
       "type": "likert7",
       "text": "I feel that this {task} belongs to me",
-      "required": true
+      "required": false
     },
     {
       "id": "own_3",
       "type": "likert7",
       "text": "I feel a high degree of ownership towards this {task}",
-      "required": true
+      "required": false
     }
   ]
 }

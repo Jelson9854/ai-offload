@@ -10,13 +10,13 @@
       "id": "help_1",
       "type": "likert7",
       "text": "I feel like {tool} helped me in the creation process of this assignment",
-      "required": true
+      "required": false
     },
     {
       "id": "help_2",
       "type": "likert7",
       "text": "I feel like {tool} helped me with proofreading",
-      "required": true,
+      "required": false,
       "showIf": {
         "courseType": "writing"
       }
@@ -25,19 +25,19 @@
       "id": "help_3",
       "type": "likert7",
       "text": "I feel like {tool} made my work better",
-      "required": true
+      "required": false
     },
     {
       "id": "help_4",
       "type": "likert7",
       "text": "I liked using {tool} as an assistant during this assignment",
-      "required": true
+      "required": false
     },
     {
       "id": "help_5",
       "type": "likert7",
       "text": "My work would have been better without {tool} assistance",
-      "required": true,
+      "required": false,
       "reverse": true
     },
     {

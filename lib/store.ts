@@ -107,12 +107,18 @@ export function saveResponses(
   });
 }
 
-/** A page counts as complete when every shown, required item is answered. */
+/**
+ * A page counts as complete once Next has been clicked on it (every shown item has an
+ * answered/skipped row) and every shown, required item is answered. The first condition
+ * keeps all-optional pages from being skipped without ever being shown.
+ */
 export function isPageComplete(participantId: string, submissionId: string, pageId: string, courseType: "programming" | "writing" | null) {
   const page = getPage(pageId);
   if (!page) return true;
   const resp = getResponses(participantId, submissionId, pageId);
-  return page.items.every((i) => i.type === "instruction" || !i.required || !isShown(i, { courseType }) || resp[i.id]?.status === "answered");
+  return page.items
+    .filter((i) => i.type !== "instruction" && isShown(i, { courseType }))
+    .every((i) => !!resp[i.id] && (!i.required || resp[i.id].status === "answered"));
 }
 
 export function participantCourse(participantId: string): string | null {

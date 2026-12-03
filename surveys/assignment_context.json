@@ -24,13 +24,13 @@
         "The day it was due",
         "After the deadline"
       ],
-      "required": true
+      "required": false
     },
     {
       "id": "finish_date",
       "type": "date",
       "text": "When did you finish this assignment?",
-      "required": true
+      "required": false
     },
     {
       "id": "hours_total",
@@ -39,7 +39,7 @@
       "min": 0,
       "max": 500,
       "step": 0.5,
-      "required": true
+      "required": false
     },
     {
       "id": "session_count",
@@ -48,14 +48,14 @@
       "min": 1,
       "max": 100,
       "step": 1,
-      "required": true
+      "required": false
     },
     {
       "id": "intention",
       "type": "textarea",
       "draft": true,
       "text": "What was your main reason for using AI on this assignment?",
-      "required": true
+      "required": false
     },
     {
       "id": "stakes",
@@ -69,7 +69,7 @@
         "Large",
         "Don't know"
       ],
-      "required": true
+      "required": false
     },
     {
       "id": "ai_timing",
@@ -85,7 +85,7 @@
         "Other"
       ],
       "otherOption": "Other",
-      "required": true
+      "required": false
     },
     {
       "id": "total_chats",
@@ -94,7 +94,7 @@
       "min": 1,
       "max": 200,
       "step": 1,
-      "required": true
+      "required": false
     },
     {
       "id": "tools_used",
@@ -111,7 +111,7 @@
         "Other"
       ],
       "otherOption": "Other",
-      "required": true
+      "required": false
     },
     {
       "id": "other_help",
@@ -128,7 +128,7 @@
       "exclusiveOptions": [
         "None"
       ],
-      "required": true
+      "required": false
     },
     {
       "id": "difficulty",
@@ -138,7 +138,7 @@
         "1": "Very easy",
         "7": "Very difficult"
       },
-      "required": true
+      "required": false
     },
     {
       "id": "confidence",
@@ -148,7 +148,7 @@
         "1": "Not at all confident",
         "7": "Very confident"
       },
-      "required": true
+      "required": false
     },
     {
       "id": "ai_share",
@@ -160,7 +160,7 @@
         "0": "Entirely me",
         "100": "Entirely AI"
       },
-      "required": true
+      "required": false
     }
   ]
 }

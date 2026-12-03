@@ -10,14 +10,14 @@
       "text": "What is your gender?",
       "options": ["Woman", "Man", "Non-binary", "Prefer to self-describe", "Prefer not to say"],
       "otherOption": "Prefer to self-describe",
-      "required": true
+      "required": false
     },
     {
       "id": "year",
       "type": "single",
       "text": "What year are you in?",
       "options": ["Freshman", "Sophomore", "Junior", "Senior", "Graduate student"],
-      "required": true
+      "required": false
     },
     {
       "id": "race_ethnicity",
@@ -36,17 +36,17 @@
       ],
       "otherOption": "Prefer to self-describe",
       "exclusiveOptions": ["Prefer not to say"],
-      "required": true
+      "required": false
     },
-    { "id": "major", "type": "text", "text": "What is your major?", "required": true },
-    { "id": "course", "type": "single", "text": "Which course is this for?", "optionsFrom": "courses", "required": true },
-    { "id": "english_first", "type": "single", "text": "Is English your first language?", "options": ["Yes", "No"], "required": true },
+    { "id": "major", "type": "text", "text": "What is your major?", "required": false },
+    { "id": "course", "type": "single", "text": "Which course is this for?", "optionsFrom": "courses", "required": false },
+    { "id": "english_first", "type": "single", "text": "Is English your first language?", "options": ["Yes", "No"], "required": false },
     {
       "id": "ai_frequency",
       "type": "single",
       "text": "How often do you use AI tools for coursework?",
       "options": ["Never", "Less than monthly", "Monthly", "Weekly", "Several times a week", "Daily"],
-      "required": true
+      "required": false
     }
   ]
 }

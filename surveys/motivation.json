@@ -15,21 +15,21 @@
       "id": "ev_expectancy",
       "type": "likert7",
       "text": "I expected to do well on this assignment",
-      "required": true,
+      "required": false,
       "draft": true
     },
     {
       "id": "ev_value",
       "type": "likert7",
       "text": "This assignment was useful for what I want to learn",
-      "required": true,
+      "required": false,
       "draft": true
     },
     {
       "id": "ev_cost",
       "type": "likert7",
       "text": "This assignment required too much time and effort",
-      "required": true,
+      "required": false,
       "draft": true
     }
   ]
